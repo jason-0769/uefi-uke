@@ -1,0 +1,29 @@
+diff --git a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+index ccae365..d78b869 100644
+--- a/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
++++ b/UefiCpuPkg/Library/CpuExceptionHandlerLib/AArch64/CpuExceptionHandlerLib.c
+@@ -733,6 +733,24 @@ DumpCpuContext (
+   // MU_CHANGE END
+   //
+ 
++  //
++  // UKE-DIAG: repeat the registers that matter as the last lines before the
++  // ASSERT, so they stay on the panel after the verbose dump above scrolled
++  // away. Purely mechanical: no allocation, no protocol, no lock.
++  //
++  DEBUG ((DEBUG_ERROR, "\nUKEDG: ELR 0x%016lx FAR 0x%016lx SP 0x%016lx LR 0x%016lx\n",
++          SystemContext.SystemContextAArch64->ELR, SystemContext.SystemContextAArch64->FAR,
++          SystemContext.SystemContextAArch64->SP, SystemContext.SystemContextAArch64->LR));
++  DEBUG ((DEBUG_ERROR, "UKEDG: ESR 0x%08lx SPSR 0x%016lx X0 0x%016lx FP 0x%016lx\n",
++          SystemContext.SystemContextAArch64->ESR, SystemContext.SystemContextAArch64->SPSR,
++          SystemContext.SystemContextAArch64->X0, SystemContext.SystemContextAArch64->FP));
++  DEBUG ((DEBUG_ERROR, "UKEDG: X1 0x%016lx X2 0x%016lx X3 0x%016lx X8 0x%016lx\n",
++          SystemContext.SystemContextAArch64->X1, SystemContext.SystemContextAArch64->X2,
++          SystemContext.SystemContextAArch64->X3, SystemContext.SystemContextAArch64->X8));
++  DEBUG ((DEBUG_ERROR, "UKEDG: X20 0x%016lx X21 0x%016lx X22 0x%016lx X23 0x%016lx\n",
++          SystemContext.SystemContextAArch64->X20, SystemContext.SystemContextAArch64->X21,
++          SystemContext.SystemContextAArch64->X22, SystemContext.SystemContextAArch64->X23));
++
+   ASSERT (FALSE);
+   CpuDeadLoop ();
+ }
